@@ -11,7 +11,7 @@ pluginManagement {
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 plugins {
-    id("io.micronaut.build.shared.settings") version "8.2.5"
+    id("io.micronaut.build.shared.settings") version "8.2.10"
 }
 
 rootProject.name = "chatbots-parent"
