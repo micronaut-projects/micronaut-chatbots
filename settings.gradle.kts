@@ -7,7 +7,7 @@ pluginManagement {
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 plugins {
-    id("io.micronaut.build.shared.settings") version "8.2.5"
+    id("io.micronaut.build.shared.settings") version "8.4.0"
 }
 
 rootProject.name = "chatbots-parent"
@@ -32,6 +32,7 @@ include("test-suite")
 include("test-suite-groovy")
 include("test-suite-kotlin")
 include("test-suite-python")
+include("test-suite-typescript")
 
 configure<io.micronaut.build.MicronautBuildSettingsExtension> {
     useStandardizedProjectNames.set(true)
@@ -41,4 +42,7 @@ configure<io.micronaut.build.MicronautBuildSettingsExtension> {
     importMicronautCatalog("micronaut-azure")
     importMicronautCatalog("micronaut-gcp")
     importMicronautCatalog("micronaut-aws")
+
+    // until Micronaut Core 5.4.0 is released
+    requiresDevelopmentVersion("micronaut-core", "claude/typescript-spike-tsc-api")
 }
