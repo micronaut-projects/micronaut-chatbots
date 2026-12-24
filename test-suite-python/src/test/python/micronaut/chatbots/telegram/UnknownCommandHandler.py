@@ -20,7 +20,10 @@ class UnknownCommandHandler(TelegramHandler[SendMessage]):
         return True  # <1>
 
     def handle(self, bot: TelegramBotConfiguration | None, input: Update) -> Optional[SendMessage]:
-        return SendMessageUtils.compose(self.space_parser, input, f"I don't know how to handle your query: {input.getMessage().getText()}")
+        message = input.getMessage()
+        text = message.getText() if message is not None else None
+        answer = "I can only answer text messages" if text is None else f"I don't know how to handle your query: {text}"
+        return SendMessageUtils.compose(self.space_parser, input, answer)
 
     def getOrder(self) -> int:
         return Ordered.LOWEST_PRECEDENCE  # <2>

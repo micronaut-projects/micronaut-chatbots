@@ -45,6 +45,11 @@ class HelloWorldHandlerTest:
         assert isinstance(send, SendMessage)
         assert send.getText() == "I don't know how to handle your query: some text"
 
+    @Test
+    def test_updates_without_a_text_message_are_answered(self):
+        assert self.dispatch("photo.json").getText() == "I can only answer text messages"
+        assert self.dispatch("edited.json").getText() == "I can only answer text messages"
+
     def dispatch(self, resource: str) -> Send:
         stream = self.resource_resolver.getResourceAsStream("classpath:" + resource).get()
         return self.dispatcher.dispatch(None, self.json_mapper.readValue(stream, Update)).get()

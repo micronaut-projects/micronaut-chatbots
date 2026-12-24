@@ -16,7 +16,9 @@ class HelloWorldHandler(TelegramHandler[SendMessage]):
         self.space_parser = space_parser
 
     def canHandle(self, bot: TelegramBotConfiguration | None, input: Update) -> bool:
-        return "hello" in input.getMessage().getText()
+        message = input.getMessage()
+        text = message.getText() if message is not None else None
+        return text is not None and "hello" in text
 
     def handle(self, bot: TelegramBotConfiguration | None, input: Update) -> Optional[SendMessage]:
         return SendMessageUtils.compose(self.space_parser, input, "Hello World")

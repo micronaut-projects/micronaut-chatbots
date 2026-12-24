@@ -43,6 +43,12 @@ export class HelloWorldHandlerTest {
         Assertions.assertEquals("I don't know how to handle your query: some text", this.dispatch("text.json"));
     }
 
+    @Test
+    updatesWithoutATextMessageAreAnswered(): void {
+        Assertions.assertEquals("I can only answer text messages", this.dispatch("photo.json"));
+        Assertions.assertEquals("I can only answer text messages", this.dispatch("edited.json"));
+    }
+
     private dispatch(resource: string): string {
         const stream = this.resourceResolver.getResourceAsStream(`classpath:${resource}`).get();
         const answer = this.dispatcher.dispatch(null, this.jsonMapper.readValue(stream, Update)!).get();

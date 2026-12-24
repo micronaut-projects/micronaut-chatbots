@@ -21,7 +21,9 @@ export class UnknownCommandHandler implements TelegramHandler<SendMessage> {
     }
 
     handle(bot: TelegramBotConfiguration | null, input: Update): Optional<SendMessage> {
-        return SendMessageUtils.compose(this.spaceParser, input, `I don't know how to handle your query: ${input.getMessage()?.getText()}`);
+        const text = input.getMessage()?.getText();
+        const answer = text ? `I don't know how to handle your query: ${text}` : "I can only answer text messages";
+        return SendMessageUtils.compose(this.spaceParser, input, answer);
     }
 
     getOrder(): int {
